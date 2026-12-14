@@ -1,0 +1,6 @@
+{
+  "name": "PRISM.Legacy",
+  "rootNamespace": "",
+  "references": ["Unity.Timeline"],
+  "autoReferenced": true
+}

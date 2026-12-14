@@ -1,0 +1,8 @@
+{
+  "name": "PRISM.Module.CustomMagicaCloth",
+  "rootNamespace": "",
+  "references": [
+    "MagicaClothV2"
+  ],
+  "autoReferenced": true
+}

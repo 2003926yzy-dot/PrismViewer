@@ -1,0 +1,13 @@
+<!-- Keep force-draw / original-shader path alive under player managed stripping. -->
+<linker>
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="RecoveredPrismRendererFeature" preserve="all" />
+    <type fullname="RecoveredPrismRendererFeature/DrawAnim2D3DForwardPass" preserve="all" />
+    <type fullname="RecoveredPrismRendererFeature/Anim2D3DUrpTagPass" preserve="all" />
+    <type fullname="RecoveredPrismRendererFeature/BindCharacterBuffersPass" preserve="all" />
+    <type fullname="PrismOutlineSelfTest" preserve="all" />
+    <type fullname="GameRenderParity" preserve="all" />
+    <type fullname="RecoveredPrismOriginalShaders" preserve="all" />
+    <type fullname="RecoveredPrismShaderGlobals" preserve="all" />
+  </assembly>
+</linker>

@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PrismHair
+  m_Shader: {fileID: 4800000, guid: 4009e7c9cde5a544a9816b1e1a368d38, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AngelRingTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RimEffectTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RimTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoughnessMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShadeTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecularMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AlphaCutoff: 0.01
+    - _AmbientFloor: 0.16
+    - _AngelRingIntensity: 1
+    - _AngelRingNoiseOffset: 0.9
+    - _AngelRingNoiseScale: 0.2
+    - _AngelRingPower: 2
+    - _BlendDstFactor: 0
+    - _BlendSrcFactor: 1
+    - _BumpScale: 1
+    - _Cull: 0
+    - _LightInfluence: 1
+    - _Metallic: 0
+    - _NoiseScale: 1
+    - _NprStrength: 1
+    - _OutlineWidth: 0.002
+    - _RimIntensity: 0.6
+    - _RimPower: 3
+    - _Roughness: 1
+    - _ShadeEffect: 0.45
+    - _ShadeOn: 1
+    - _ShadowSmooth: 0.01
+    - _ShadowStrength: 0.82
+    - _ShadowThreshold: 0
+    - _SpecularIntensity: 1
+    - _SpecularPower: 64
+    - _UseAlphaClip: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _AmbientColor: {r: 0.82, g: 0.86, b: 1, a: 1}
+    - _AngelRingColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BrightColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _DarkColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _OutlineColor: {r: 0.19999996, g: 0.09999997, b: 0.14999998, a: 1}
+    - _PersonalLight: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+    - _RimColor: {r: 0.9, g: 0.9, b: 1, a: 1}
+    - _ShadowColor: {r: 0.65, g: 0.7, b: 0.85, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
