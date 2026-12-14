@@ -614,7 +614,7 @@ public sealed partial class PrismSceneVisibilityProbe : MonoBehaviour
         {
             Check(PrismAssembledStage.Catalog.Any(row => row.Bundle == stage.bundle && row.Available), "Missing MV in assembled list: " + stage.address);
             foreach (var clip in stage.clips)
-                Check(File.Exists(PrismStageVideoCatalog.MediaFile(clip)), "Missing converted video for " + clip.title);
+                Check(PrismStageMedia.Source(clip) != null, "Missing game source for " + clip.title);
         }
         var passed = 0;
         var failures = new List<string>();
@@ -632,7 +632,7 @@ public sealed partial class PrismSceneVisibilityProbe : MonoBehaviour
             yield return Resources.UnloadUnusedAssets();
         }
         Check(failures.Count == 0, $"{passed}/{names.Length} MV stages played native video. Failed: {string.Join(", ", failures)}");
-        Debug.Log($"[StageVideoCatalogPlayer] PASS available={records.Length} runtimeStages={passed} packagedClips={records.Sum(s => s.clips.Length)}");
+        Debug.Log($"[StageVideoCatalogPlayer] PASS available={records.Length} runtimeStages={passed} indexedClips={records.Sum(s => s.clips.Length)}");
     }
 
     IEnumerator VerifyStageVideo(CharacterLoader loader, PrismStageVideoCatalog.Stage[] records, string name, bool verifyLoop)
@@ -644,7 +644,7 @@ public sealed partial class PrismSceneVisibilityProbe : MonoBehaviour
         Check(loader.CurrentSceneBundleName == stage.bundle, "Stage failed to load: " + name + ": " + loader.SceneLoadMessage);
         var seconds = stage.clips.Min(c => c.start) + .4d;
         loader.ToggleStageVideo();
-        var timeout = Time.realtimeSinceStartupAsDouble + seconds + 20;
+        var timeout = Time.realtimeSinceStartupAsDouble + seconds + 180;
         while (loader.IsStageVideoPlaying && (loader.StageVideoSeconds < seconds || loader.StageVideoVisibleScreens == 0) &&
                Time.realtimeSinceStartupAsDouble < timeout) yield return null;
         var expected = stage.clips.Where(c => c.start <= seconds && c.end > seconds).ToArray();
@@ -830,7 +830,7 @@ public sealed partial class PrismSceneVisibilityProbe : MonoBehaviour
         var originalAmbient = RenderSettings.ambientSkyColor;
         var originalPersonal = RecoveredPrismShaderGlobals.GetPersonalLight(3);
         loader.ToggleSosStageVideo();
-        var startupDeadline = Time.realtimeSinceStartupAsDouble + 30d;
+        var startupDeadline = Time.realtimeSinceStartupAsDouble + 180d;
         while (loader.IsSosVideoMode && loader.SosVideoSeconds < .5d &&
             Time.realtimeSinceStartupAsDouble < startupDeadline) yield return null;
         Check(loader.IsSosVideoMode && loader.SosVideoSeconds >= .5d,
@@ -1081,7 +1081,7 @@ public sealed partial class PrismSceneVisibilityProbe : MonoBehaviour
     {
         Check(loader.CanPlayLive(row), "Live performer is unavailable");
         loader.ToggleLivePreview(row);
-        var until = Time.realtimeSinceStartupAsDouble + 25d;
+        var until = Time.realtimeSinceStartupAsDouble + 180d;
         while (loader.IsLivePreview && !loader.SosTimelineReady && Time.realtimeSinceStartupAsDouble < until) yield return null;
         Check(loader.SosTimelineReady && loader.ActiveLiveKey == row.key && loader.CurrentSceneBundleName == row.bundle &&
             loader.ActiveOriginalStageCamera != null && loader.SosCameraCount > 0, loader.SosVideoStatus ?? "Live did not start");

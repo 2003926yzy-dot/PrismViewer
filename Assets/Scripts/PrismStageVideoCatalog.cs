@@ -53,7 +53,7 @@ internal static class PrismStageVideoCatalog
     internal static Stage Find(string bundle) => string.IsNullOrEmpty(bundle) ? null :
         Array.Find(Rows, stage => stage.bundle == bundle);
 
-    internal static string MediaFile(Clip clip) => Path.Combine(DirectoryPath, "StageVideo", clip.file);
+    internal static string MediaFile(Clip clip) => Path.Combine(PrismStageMedia.Cache, clip.file);
 
     internal static (Transform Source, string Name)[] ReadExternalScreens(string bundle, Scene scene)
     {

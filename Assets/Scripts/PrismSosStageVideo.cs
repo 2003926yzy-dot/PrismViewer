@@ -34,8 +34,8 @@ internal sealed class PrismSosStageVideo : IDisposable
 
     internal PrismSosStageVideo(Transform stage)
     {
-        var path = Path.Combine(Application.streamingAssetsPath, "PrismData", FileName);
-        if (!File.Exists(path)) throw new FileNotFoundException("缺少从 C 盘游戏资源转换的《SOS》台屏文件", path);
+        var path = PrismStageMedia.SosFile;
+        if (!File.Exists(path)) throw new FileNotFoundException("《SOS》台屏缓存文件丢失", path);
         _a = RequireScreen(stage, PrismSosStageScreen.MovieAPath);
         _b = RequireScreen(stage, PrismSosStageScreen.MovieBPath);
         _originalA = _a.sharedMaterial;

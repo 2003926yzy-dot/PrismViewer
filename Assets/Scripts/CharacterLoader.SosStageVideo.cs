@@ -7,6 +7,7 @@ public sealed partial class CharacterLoader
 {
     Coroutine _sosVideoRequest;
     PrismSosStageVideo _sosVideo;
+    PrismStageMedia _liveMedia;
     PrismLiveCatalog.Row _soloLive;
     PrismStageVideoSession _soloScreens;
     PrismSosOpeningMotion.Sequence _sosSequence;
@@ -220,6 +221,15 @@ public sealed partial class CharacterLoader
             (solo == null ? _sosStageScreen == null : CurrentStageVideo?.Available != true))
         { FailSosStageVideo("角色、原版舞台或台屏绑定未能载入"); yield break; }
 
+        _liveMedia = new PrismStageMedia(solo == null ? null : CurrentStageVideo, text => SosVideoStatus = text);
+        yield return _liveMedia.Run();
+        var preparationError = _liveMedia.Error;
+        _liveMedia.Dispose();
+        _liveMedia = null;
+        if (preparationError != null) { FailSosStageVideo(preparationError.Message); yield break; }
+        if (CurrentModel != model || CurrentSceneBundleName != bundle || IsSceneLoadPending)
+        { FailSosStageVideo("准备期间角色或舞台已切换"); yield break; }
+        SosVideoStatus = "正在载入台屏和歌曲音轨…";
         try
         {
             var manager = BundleManager.Instance;
@@ -380,6 +390,8 @@ public sealed partial class CharacterLoader
         _sosPaused = _sosScrubbing = _sosResumeRequested = _sosVideoSynchronized = false;
         if (_sosVideoRequest != null) StopCoroutine(_sosVideoRequest);
         _sosVideoRequest = null;
+        _liveMedia?.Dispose();
+        _liveMedia = null;
         RestoreLivePerformer();
         _sosGaze?.Restore();
         _sosGaze = null;

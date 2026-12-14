@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 import json
+import os
 from pathlib import Path
 import re
 
@@ -18,7 +19,7 @@ PREFAB = re.compile(r"sd_(head|hair|dress|acce)_\w+\.prefab", re.I)
 MOTION = re.compile(r"motsd_\w+\.anim", re.I)
 BASE = "sd_body_00.fbx"
 ROOTS = [
-    Path("C:/Users/Akuuus/AppData/LocalLow/BNE/imasscprism/D"),
+    Path(os.environ["LOCALAPPDATA"]).parent / "LocalLow/BNE/imasscprism/D",
     Path("C:/DMMGAMES/SONGforPRISM/imasscprism_Data/StreamingAssets/L"),
 ]
 

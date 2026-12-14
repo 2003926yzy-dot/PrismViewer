@@ -120,7 +120,7 @@ internal sealed class PrismMvExport : IDisposable
         }
         else
         {
-            var movie = Path.Combine(PrismStageVideoCatalog.DirectoryPath, PrismSosStageVideo.FileName);
+            var movie = PrismStageMedia.SosFile;
             var changes = PrismSosStageVideo.ScreenChanges;
             for (var i = 0; i < changes.Count - 1; i++)
             {

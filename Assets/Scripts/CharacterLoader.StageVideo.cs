@@ -6,8 +6,9 @@ public sealed partial class CharacterLoader
 {
     PrismStageVideoSession _stageVideo;
     Coroutine _stageVideoRoutine;
+    PrismStageMedia _stageMedia;
     internal PrismStageVideoCatalog.Stage CurrentStageVideo => PrismStageVideoCatalog.Find(CurrentSceneBundleName);
-    internal bool IsStageVideoPlaying => _stageVideo != null;
+    internal bool IsStageVideoPlaying => _stageVideoRoutine != null;
     internal double StageVideoSeconds => _stageVideo?.TimeSeconds ?? -1;
     internal int StageVideoVisibleScreens => _stageVideo?.VisibleScreens ?? 0;
     internal string StageVideoStatus { get; private set; }
@@ -17,18 +18,28 @@ public sealed partial class CharacterLoader
         if (IsStageVideoPlaying) { StopStageVideo(); return; }
         var source = CurrentStageVideo;
         if (_sceneInstance == null || IsSceneLoadPending || source?.Available != true) return;
-        try
-        {
-            _stageVideo = new PrismStageVideoSession(_sceneInstance, source);
-            StageVideoStatus = "正在准备原版台屏视频…";
-            _stageVideoRoutine = StartCoroutine(TickStageVideo());
-        }
-        catch (Exception error) { ReportStageVideoError(error.Message); }
+        _stageVideoRoutine = StartCoroutine(TickStageVideo(source));
     }
 
-    IEnumerator TickStageVideo()
+    IEnumerator TickStageVideo(PrismStageVideoCatalog.Stage source)
     {
         yield return null;
+        _stageMedia = new PrismStageMedia(source, text => StageVideoStatus = text);
+        yield return _stageMedia.Run();
+        var failure = _stageMedia.Error;
+        _stageMedia.Dispose();
+        _stageMedia = null;
+        if (failure == null)
+        {
+            try { _stageVideo = new PrismStageVideoSession(_sceneInstance, source); }
+            catch (Exception ex) { failure = ex; }
+        }
+        if (failure != null)
+        {
+            _stageVideoRoutine = null;
+            ReportStageVideoError(failure.Message);
+            yield break;
+        }
         while (_stageVideo != null && !IsSceneLoadPending)
         {
             string error = null;
@@ -70,6 +81,8 @@ public sealed partial class CharacterLoader
     {
         if (_stageVideoRoutine != null) StopCoroutine(_stageVideoRoutine);
         _stageVideoRoutine = null;
+        _stageMedia?.Dispose();
+        _stageMedia = null;
         _stageVideo?.Dispose();
         _stageVideo = null;
         StageVideoStatus = null;

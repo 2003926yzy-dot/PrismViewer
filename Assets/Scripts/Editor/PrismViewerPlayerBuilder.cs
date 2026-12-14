@@ -149,9 +149,12 @@ public static class PrismViewerPlayerBuilder
 
     public static BuildReport BuildWindowsPlayer(string outputDir, bool development)
     {
-        var sosVideoPath = Path.Combine(Application.streamingAssetsPath, "PrismData", "sos-stage-screen.mp4");
-        if (!File.Exists(sosVideoPath))
-            throw new FileNotFoundException("Run tools/build_sos_stage_video.py against the game download cache before building.", sosVideoPath);
+        foreach (var item in new[] { "PrismData/prism_stage_media.json", "PrismTools/StageMedia/StageMedia.exe",
+            "PrismTools/ffmpeg/ffmpeg.exe", "PrismTools/vgmstream/vgmstream-cli.exe" })
+        {
+            var path = Path.Combine(Application.streamingAssetsPath, item);
+            if (!File.Exists(path)) throw new FileNotFoundException("Missing required playback dependency: " + item, path);
+        }
         CharacterLoader.ValidateMaterialCatalogCache();
         try { EnsureIndexCacheForBuild(); }
         catch (System.Exception ex) { Debug.LogWarning("[PrismBuild] Index cache prepare failed: " + ex.Message); }

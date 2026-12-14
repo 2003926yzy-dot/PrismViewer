@@ -7,6 +7,36 @@ public static class PrismGameResourcePaths
 {
     public const string DefaultGameInstallRoot = @"C:\DMMGAMES\SONGforPRISM";
 
+    [Serializable] sealed class DmmConfig { public DmmProduct[] contents; }
+    [Serializable] sealed class DmmProduct { public string productId; public DmmInstall detail; }
+    [Serializable] sealed class DmmInstall { public bool installed; public string path; }
+
+    public static string DetectInstallRoot()
+    {
+        var file = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "dmmgameplayer5", "dmmgame.cnf");
+        if (!File.Exists(file)) return DefaultGameInstallRoot;
+        try
+        {
+            var config = UnityEngine.JsonUtility.FromJson<DmmConfig>(File.ReadAllText(file));
+            var prism = Array.Find(config?.contents ?? Array.Empty<DmmProduct>(),
+                product => product?.productId == "prism" && product.detail?.installed == true);
+            if (prism == null) return DefaultGameInstallRoot;
+            var root = prism.detail.path;
+            if (string.IsNullOrWhiteSpace(root) || !Path.IsPathRooted(root) ||
+                !File.Exists(Path.Combine(root, "imasscprism.exe")) || !Directory.Exists(InstallationBundleRoot(root)))
+                throw new InvalidDataException("Invalid SONG for PRISM installation in DMM Game Player: " + root);
+            UnityEngine.Debug.Log("[BundleMgr] Found SONG for PRISM via DMM Game Player: " + root);
+            return root;
+        }
+        catch (Exception ex) when (ex is IOException || ex is ArgumentException || ex is UnauthorizedAccessException ||
+                                   ex is InvalidDataException)
+        {
+            throw new InvalidDataException("[BundleMgr] DMM installation lookup failed: " + ex.Message +
+                ". Set -prismGameRoot explicitly to select another installation.", ex);
+        }
+    }
+
     public readonly struct BundleLocation
     {
         public readonly string Path;

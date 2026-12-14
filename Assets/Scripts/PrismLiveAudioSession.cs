@@ -1,8 +1,6 @@
 using System;
-using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -86,6 +84,8 @@ internal sealed class PrismLiveAudioSession : IDisposable
 
     static float[] Decode(string file, string decoder, PrismLiveCatalog.AudioSource data, CancellationToken token)
     {
+        if (!File.Exists(file)) throw new FileNotFoundException("请先在游戏内下载歌曲音轨：" + data.cue);
+        if (!File.Exists(decoder)) throw new FileNotFoundException("缺少音轨解码工具，请完整解压 Windows 版");
         using var bank = File.OpenRead(file);
         using var sha = SHA256.Create();
         if (bank.Length != data.size ||
@@ -93,15 +93,16 @@ internal sealed class PrismLiveAudioSession : IDisposable
             throw new InvalidDataException("Live 音轨与本地索引不匹配：" + data.cue);
         token.ThrowIfCancellationRequested();
 
-        // vgmstream uses the .acb extension to select its reader. Point to the
-        // original hashed file with a temporary name and decode stdout in memory.
+        // vgmstream selects its reader by extension. A short-lived copy also
+        // works across volumes and on filesystems without NTFS hard links.
         var folder = Path.Combine(Path.GetTempPath(), "PrismLiveAudio-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         var alias = Path.Combine(folder, "source.acb");
         try
         {
-            if (!CreateHardLink(alias, file, IntPtr.Zero))
-                throw new Win32Exception(Marshal.GetLastWin32Error(), "无法为 Live 音轨创建临时读取链接");
+            bank.Position = 0;
+            using (var input = File.Create(alias)) bank.CopyTo(input);
+            token.ThrowIfCancellationRequested();
             using var process = Process.Start(new ProcessStartInfo
             {
                 FileName = decoder,
@@ -174,7 +175,4 @@ internal sealed class PrismLiveAudioSession : IDisposable
         catch (InvalidOperationException) { }
     }
 
-    [DllImport("kernel32.dll", EntryPoint = "CreateHardLinkW", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    static extern bool CreateHardLink(string newFile, string existingFile, IntPtr securityAttributes);
 }

@@ -10,7 +10,9 @@
 /Assets/MagicaCloth2.meta
 /Assets/RecoveredShaders/
 /Assets/RecoveredShaders.meta
-/Assets/StreamingAssets/PrismData/
+/Assets/StreamingAssets/PrismData/*
+!/Assets/StreamingAssets/PrismData/prism_stage_media.json
+!/Assets/StreamingAssets/PrismData/prism_stage_media.json.meta
 /Assets/StreamingAssets/PrismData.meta
 /Assets/StreamingAssets/PrismTools/
 /Assets/StreamingAssets/PrismTools.meta

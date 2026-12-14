@@ -44,6 +44,9 @@ public sealed class BundleManager : MonoBehaviour
     {
         Instance = this;
         var args = Environment.GetCommandLineArgs();
+        if (Array.IndexOf(args, "-prismGameRoot") < 0 &&
+            (string.IsNullOrWhiteSpace(gameInstallRoot) || gameInstallRoot == PrismGameResourcePaths.DefaultGameInstallRoot))
+            gameInstallRoot = PrismGameResourcePaths.DetectInstallRoot();
         for (var i = 0; i < args.Length - 1; i++)
         {
             if (args[i] == "-prismBundleRoot") bundleRoot = args[++i];

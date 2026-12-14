@@ -38,6 +38,8 @@ foreach ($path in $dependencies) {
     if ($from.PSIsContainer) {
         New-Item -ItemType Directory -Path $to -Force | Out-Null
         Get-ChildItem -LiteralPath $from.FullName -Force |
+            Where-Object { $_.Name -notin @('StageVideo', 'StageVideo.meta', 'sos-stage-screen.mp4',
+                'sos-stage-screen.mp4.meta', 'prism_stage_media.json', 'prism_stage_media.json.meta') } |
             Copy-Item -Destination $to -Recurse -Force
     }
     else {

@@ -113,7 +113,7 @@ public sealed partial class CharacterLoader
 
     void OnDestroy()
     {
-        StopLocalMv();
-        StopHomeMv();
+        StopStageVideo();
+        StopSosStageVideo();
     }
 }
