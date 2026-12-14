@@ -2,6 +2,10 @@
 
 PrismViewer 是一个 Unity 项目，提供角色与服装预览、舞台播放以及 FBX 和 Blender 导出。这个仓库保存 Windows 版 2026-12-14 的应用源码、Unity 工程配置和 Blender 脚本。
 
+## 下载 Windows 版
+
+在 [GitHub Releases](https://github.com/2003926yzy-dot/PrismViewer/releases) 下载 Windows x64 程序包。完整解压后双击 `PrismViewer.exe`。程序直接读取本机的游戏安装和缓存。播放器内的音频、舞台视频和录制需要将已有 PrismViewer 版本的本地媒体工具和数据补入新目录，具体命令见程序包内的说明。
+
 ## 在本地打开
 
 1. 安装包含 Windows Build Support 的 Unity **6000.0.16f1**。
