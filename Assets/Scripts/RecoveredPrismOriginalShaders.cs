@@ -516,7 +516,9 @@ public static class RecoveredPrismOriginalShaders
 
     private static void EnsureLoaded()
     {
-        if (_loaded) return;
+        // CharacterLoader can run its Awake before BundleManager has initialized
+        // the installed game and download paths.
+        if (_loaded || (Application.isPlaying && BundleManager.Instance == null)) return;
         _loaded = true;
 
         var loaded = 0;
